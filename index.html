@@ -1,0 +1,372 @@
+<!doctype html>
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0755bd">
+<title>CITY GO ADDIS</title>
+<style>
+:root{--blue:#0755bd;--yellow:#ffc928;--ink:#13213b;--muted:#6d7890;--bg:#f3f6fb;--line:#e7ebf2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Ethiopic",sans-serif;color:var(--ink)}
+.phone{max-width:430px;min-height:100vh;margin:auto;background:#fff;padding-bottom:80px}
+header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:5}
+.brand{font-weight:900;color:var(--blue)}button{cursor:pointer}
+.round{border:0;border-radius:50%;width:38px;height:38px;background:#edf3ff;font-size:19px}
+main{padding:17px}
+.screen{display:none}.screen.active{display:block}
+h1{font-size:24px;margin:8px 0}h2{font-size:19px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.hero{background:linear-gradient(145deg,#0755bd,#1685f5);color:white;border-radius:22px;padding:22px}
+.hero h1{font-size:28px}.hero p{color:#e5efff}
+.bigcar{text-align:right;font-size:55px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.role,.card{border:1px solid var(--line);border-radius:17px;padding:15px;background:white;margin:12px 0}
+.role{text-align:center;cursor:pointer}.role .ico{font-size:32px}
+.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:13px;border:1px solid #dfe5ef;border-radius:12px;background:#fbfcff;font-size:15px}
+.btn{width:100%;padding:14px;border:0;border-radius:13px;background:var(--yellow);font-weight:bold;font-size:15px;margin-top:9px;color:#15213a}
+.btn.blue{background:var(--blue);color:white}.btn.light{background:#edf3ff;color:var(--blue)}
+.pill{display:inline-block;background:#eaf2ff;color:var(--blue);padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:70px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:8;padding:7px 3px}
+.tab{border:0;background:none;color:#78849a;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px}
+.tab b{font-size:21px}.tab.active{color:var(--blue);font-weight:bold}
+.rowitem{padding:12px 2px;border-bottom:1px solid var(--line)}
+.rowitem:last-child{border:0}
+.notice{font-size:12px;color:var(--muted);text-align:center;margin:15px 0}
+.sos{background:#fff0f0;border:1px solid #ffd4d7;border-radius:18px;padding:18px;text-align:center}
+.status{padding:10px;border-radius:10px;background:#f1f5fb;font-size:13px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="phone">
+<header>
+<button class="round" onclick="show('home')">☰</button>
+<div class="brand">🚕 CITY GO ADDIS</div>
+<button class="round" onclick="show('profile')">♙</button>
+</header>
+<main>
+
+<section id="home" class="screen active">
+<div class="hero">
+<span class="pill">ADDIS ABABA</span>
+<h1>በደህና ይጓዙ።<br>በቀላሉ ይድረሱ።</h1>
+<p>Ride smart. Travel safe.</p>
+<div class="bigcar">🚘</div>
+</div>
+<div class="roles">
+<div class="role" onclick="show('request')"><div class="ico">🧍</div><strong>ተሳፋሪ</strong><p class="muted">ጉዞ ይጠይቁ</p></div>
+<div class="role" onclick="show('driver')"><div class="ico">🚖</div><strong>ሹፌር</strong><p class="muted">ጉዞ ይፈልጉ</p></div>
+</div>
+<div class="card">
+<h2>ጉዞ ይጀምሩ</h2>
+<p class="muted">የመነሻና የመድረሻ ቦታዎን ያስገቡ።</p>
+<button class="btn" onclick="show('request')">ጉዞ ይጠይቁ</button>
+</div>
+<div class="notice">CITY GO ADDIS • Ethiopia</div>
+</section>
+
+<section id="request" class="screen">
+<h1>ጉዞ ይጠይቁ</h1>
+<p class="muted">የመነሻና መድረሻ አካባቢዎን ያስገቡ።</p>
+<div class="card">
+<div class="field"><label>መነሻ ቦታ</label><input id="pickup" placeholder="ለምሳሌ ሽሮ ሜዳ"></div>
+<div class="field"><label>መድረሻ</label><input id="destination" placeholder="ለምሳሌ ሜክሲኮ"></div>
+<div class="field"><label>የአገልግሎት አይነት</label>
+<select id="service"><option value="taxi">ታክሲ</option><option value="shared">የጋራ ጉዞ</option></select></div>
+<div class="field"><label>የተሳፋሪ ብዛት</label><input id="seats" type="number" min="1" max="6" value="1"></div>
+<button class="btn" onclick="requestRide()">ሹፌር ፈልግ</button>
+<div id="requestStatus" class="status">የጉዞ ጥያቄ ለመላክ ይግቡ።</div>
+</div>
+</section>
+
+<section id="driver" class="screen">
+<h1>የሹፌር ገጽ</h1>
+<p class="muted">ክፍት የጉዞ ጥያቄዎችን ይመልከቱ።</p>
+<div class="card">
+<button class="btn blue" onclick="loadTrips()">ጥያቄዎችን አድስ</button>
+<div id="tripList" class="status">ጥያቄዎች እዚህ ይታያሉ።</div>
+</div>
+<div class="card">
+<h2>የሹፌር መረጃ</h2>
+<div class="field"><label>ሙሉ ስም</label><input id="driverName" placeholder="ስምዎ"></div>
+<div class="field"><label>የስልክ ቁጥር</label><input id="driverPhone" placeholder="+251..."></div>
+<div class="field"><label>የመኪና ሞዴል</label><input id="carModel" placeholder="Toyota"></div>
+<div class="field"><label>የታርጋ ቁጥር</label><input id="plate" placeholder="AA-12345"></div>
+<button class="btn light" onclick="show('verify')">ሰነዶች ለማረጋገጫ</button>
+</div>
+</section>
+
+<section id="history" class="screen">
+<h1>የጉዞ ታሪክ</h1>
+<div class="card" id="historyList">የጉዞ ታሪክ ከFirebase ጋር ሲገናኝ ይታያል።</div>
+</section>
+
+<section id="profile" class="screen">
+<h1>የእኔ ፕሮፋይል</h1>
+<div class="card">
+<div class="field"><label>ኢሜይል</label><input id="email" type="email" placeholder="name@email.com"></div>
+<div class="field"><label>የይለፍ ቃል</label><input id="password" type="password" placeholder="ቢያንስ 6 ፊደላት"></div>
+<button class="btn blue" onclick="registerUser()">አዲስ መለያ ፍጠር</button>
+<button class="btn light" onclick="loginUser()">ግባ</button>
+<button class="btn light" onclick="logoutUser()">ውጣ</button>
+<div id="authStatus" class="status">እባክዎ ይግቡ።</div>
+</div>
+<div class="card">
+<h2>የመለያ መረጃ</h2>
+<div id="userInfo" class="muted">ገና አልገቡም።</div>
+<p class="muted">የመድረኩ መነሻ ኮሚሽን፦ 5%</p>
+</div>
+</section>
+
+<section id="verify" class="screen">
+<h1>ማረጋገጫ</h1>
+<p class="muted">ሹፌር ለመሆን የሚያስፈልጉ ሰነዶች።</p>
+<div class="card">
+<div class="field"><label>የፕሮፋይል ፎቶ</label><input type="file" accept="image/*"></div>
+<div class="field"><label>የመንጃ ፈቃድ</label><input type="file" accept="image/*"></div>
+<div class="field"><label>የመኪና ምዝገባ</label><input type="file" accept="image/*"></div>
+<div class="field"><label>የመኪና ውጫዊ ፎቶ</label><input type="file" accept="image/*"></div>
+<div class="field"><label>የመኪና ውስጣዊ ፎቶ</label><input type="file" accept="image/*"></div>
+<p class="notice">ፋይሎች እስካሁን ወደ Firebase Storage አይሰቀሉም።</p>
+</div>
+</section>
+
+<section id="safety" class="screen">
+<h1>ደህንነት</h1>
+<div class="sos">
+<div style="font-size:48px">🆘</div>
+<h2>እርዳታ ያስፈልግዎታል?</h2>
+<p class="muted">SOS በዚህ ስሪት የአደጋ አገልግሎትን አያነጋግርም።</p>
+<button class="btn" onclick="shareLocation()">አካባቢዬን አጋራ</button>
+</div>
+</section>
+
+</main>
+<nav class="tabs">
+<button class="tab active" data-id="home" onclick="show('home')"><b>⌂</b>ቤት</button>
+<button class="tab" data-id="history" onclick="show('history')"><b>◷</b>ታሪክ</button>
+<button class="tab" data-id="profile" onclick="show('profile')"><b>♙</b>ፕሮፋይል</button>
+<button class="tab" data-id="safety" onclick="show('safety')"><b>🛡</b>ደህንነት</button>
+</nav>
+</div>
+
+<script>
+function show(id){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.id===id));
+ window.scrollTo(0,0);
+}
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,query,where,onSnapshot,serverTimestamp,doc,updateDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyA6mqTtfJdkywh6dDtaCwEFYaV6wvQdeY4",
+ authDomain:"city-go-addis-new.firebaseapp.com",
+ projectId:"city-go-addis-new",
+ storageBucket:"city-go-addis-new.firebasestorage.app",
+ messagingSenderId:"712963456401",
+ appId:"1:712963456401:web:9b0736a00af87632ddae30",
+ measurementId:"G-RXKJRN0MK1"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+let currentUser=null;
+let stopTrips=null;
+
+const message=(id,msg)=>{
+ const el=document.getElementById(id);
+ if(el)el.textContent=msg;
+};
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ message("authStatus",user?"ገብተዋል።":"እባክዎ ይግቡ።");
+ message("userInfo",user?user.email:"ገና አልገቡም።");
+ if(user)loadTrips();
+});
+
+window.registerUser=async()=>{
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ try{
+  await createUserWithEmailAndPassword(auth,email,password);
+  message("authStatus","መለያው ተፈጥሯል።");
+ }catch(e){message("authStatus","ስህተት፦ "+e.message);}
+};
+
+window.loginUser=async()=>{
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  message("authStatus","በተሳካ ሁኔታ ገብተዋል።");
+ }catch(e){message("authStatus","መግባት አልተቻለም፦ "+e.message);}
+};
+
+window.logoutUser=async()=>{
+ try{await signOut(auth);}catch(e){message("authStatus",e.message);}
+};
+
+window.requestRide=async()=>{
+ if(!currentUser){message("requestStatus","መጀመሪያ በፕሮፋይል ገጽ ይግቡ።");return;}
+ const pickup=document.getElementById("pickup").value.trim();
+ const destination=document.getElementById("destination").value.trim();
+ const service=document.getElementById("service").value;
+ const seats=Number(document.getElementById("seats").value);
+ if(!pickup||!destination||pickup===destination){
+  message("requestStatus","እባክዎ የተለያዩ መነሻና መድረሻ ቦታዎችን ያስገቡ።");return;
+ }
+ if(!Number.isInteger(seats)||seats<1||seats>6){
+  message("requestStatus","የተሳፋሪ ብዛት ከ1 እስከ 6 ይሁን።");return;
+ }
+ try{
+  await addDoc(collection(db,"trips"),{
+   passengerUid:currentUser.uid,
+   pickup,destination,service,seats,
+   status:"open",
+   tripType:"on_demand",
+   createdAt:serverTimestamp()
+  });
+  message("requestStatus","የጉዞ ጥያቄዎ ተልኳል።");
+ }catch(e){
+  message("requestStatus","ጥያቄው አልተላከም። Firestore Rules ወይም ግንኙነት ይፈትሹ።");
+  console.error(e);
+ }
+};
+
+window.loadTrips=()=>{
+ if(!currentUser){message("tripList","ጥያቄዎችን ለማየት ይግቡ።");return;}
+ if(stopTrips)stopTrips();
+ const q=query(collection(db,"trips"),where("status","==","open"));
+ stopTrips=onSnapshot(q,snapshot=>{
+  const list=document.getElementById("tripList");
+  list.innerHTML="";
+  if(snapshot.empty){list.textContent="አሁን ክፍት ጥያቄ የለም።";return;}
+  snapshot.forEach(item=>{
+   const t=item.data();
+   const box=document.createElement("div");
+   box.className="card";
+   const title=document.createElement("h3");
+   title.textContent=t.pickup+" → "+t.destination;
+   const detail=document.createElement("p");
+   detail.textContent="ተሳፋሪ፦ "+t.seats;
+   const price=document.createElement("input");
+   price.type="number";price.placeholder="የሚያቀርቡት ዋጋ (ETB)";
+   const offer=document.createElement("button");
+   offer.className="btn blue";offer.textContent="ዋጋ አቅርብ";
+   offer.onclick=()=>submitOffer(item.id,price.value);
+   box.append(title,detail,price,offer);
+   list.append(box);
+  });
+ },e=>{
+  message("tripList","ጥያቄዎች አልተነበቡም። Firestore Rules ይፈትሹ።");
+  console.error(e);
+ });
+};
+
+async function submitOffer(tripId,price){
+ if(!currentUser){alert("መጀመሪያ ይግቡ።");return;}
+ const fare=Number(price);
+ if(!Number.isFinite(fare)||fare<=0){alert("ትክክለኛ ዋጋ ያስገቡ።");return;}
+ try{
+  await addDoc(collection(db,"trips",tripId,"offers"),{
+   driverUid:currentUser.uid,
+   fare,
+   status:"pending",
+   createdAt:serverTimestamp()
+  });
+  alert("የዋጋ ማቅረቢያው ተልኳል።");
+ }catch(e){alert("ዋጋ ማቅረብ አልተቻለም። Firestore Rules ይፈትሹ።");}
+}
+
+window.shareLocation=()=>{
+ if(!navigator.geolocation){alert("GPS አይደገፍም።");return;}
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  const url="https://maps.google.com/?q="+pos.coords.latitude+","+pos.coords.longitude;
+  if(navigator.share){await navigator.share({title:"CITY GO ADDIS",text:"አካባቢዬ",url});}
+  else{await navigator.clipboard.writeText(url);alert("የአካባቢ ሊንኩ ተቀድቷል።");}
+ },()=>alert("GPS ፈቃድ አልተሰጠም።"));
+};
+</script>
+</body>
+</html>
+
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0755bd">
+<title>CITY GO ADDIS — Preview</title>
+<style>
+:root{--blue:#0755bd;--blue2:#0b69e8;--yellow:#ffc928;--ink:#13213b;--muted:#6d7890;--bg:#f3f6fb;--line:#e7ebf2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Ethiopic",sans-serif;color:var(--ink)}
+.phone{max-width:430px;min-height:100vh;margin:auto;background:#fff;box-shadow:0 0 35px #172b4d18;position:relative;padding-bottom:78px}
+header{height:62px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--blue);letter-spacing:.3px}.car{font-size:27px;color:#f5b900}
+.round{border:0;background:#f0f4fb;border-radius:50%;width:38px;height:38px;font-size:18px}
+main{padding:18px}.screen{display:none}.screen.active{display:block}
+h1{font-size:24px;margin:6px 0 8px}h2{font-size:19px;margin:5px 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.hero{background:linear-gradient(145deg,#0755bd,#1685f5);color:white;border-radius:23px;padding:24px 20px;overflow:hidden;position:relative}
+.hero .bigcar{font-size:58px;text-align:right;margin-top:-3px}.hero h1{font-size:28px;max-width:240px}.hero p{color:#e5efff}
+.btn{border:0;border-radius:13px;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer;background:var(--yellow);color:#15213a;width:100%;margin-top:10px}
+.btn.blue{background:var(--blue);color:#fff}.btn.light{background:#edf3ff;color:var(--blue)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.role{border:1px solid var(--line);border-radius:18px;padding:18px 12px;text-align:center;background:#fff;cursor:pointer}.role .ico{font-size:34px}.role strong{display:block;margin:7px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin:13px 0;box-shadow:0 5px 16px #102b5010}
+.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+input,select{width:100%;border:1px solid #dfe5ef;border-radius:12px;padding:13px;background:#fbfcff;font-size:15px;color:var(--ink)}
+.route{display:flex;gap:12px;align-items:center;margin:14px 0}.dot{width:12px;height:12px;border-radius:50%;background:#12a76a;box-shadow:0 0 0 5px #e6f8f0}.dot.red{background:#e74b55;box-shadow:0 0 0 5px #ffeded}.route .line{height:25px;border-left:2px dashed #cbd4e4;margin-left:5px}
+.map{height:190px;border-radius:18px;background:linear-gradient(135deg,#e8f1e8,#dce9f7);position:relative;overflow:hidden;display:grid;place-items:center;color:#54718c}
+.map:before,.map:after{content:"";position:absolute;width:130%;height:25px;background:#fff;transform:rotate(-25deg);opacity:.85}.map:after{transform:rotate(35deg);height:18px}
+.pin{z-index:1;background:var(--blue);color:#fff;padding:9px 13px;border-radius:22px;font-weight:800;box-shadow:0 5px 12px #174b8b55}
+.profiletop{text-align:center;padding:12px}.avatar{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;background:linear-gradient(140deg,#d9eaff,#8dc4ff);font-size:42px;border:4px solid white;box-shadow:0 3px 14px #16365a22}
+.rowitem{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}.rowitem:last-child{border:0}.rowitem .symbol{font-size:21px;width:28px}.rowitem span:last-child{margin-left:auto;color:var(--muted)}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:70px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:8;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.tab{border:0;background:none;color:#78849a;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px}.tab b{font-size:21px}.tab.active{color:var(--blue);font-weight:800}
+.pill{display:inline-block;background:#eaf2ff;color:var(--blue);padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.sos{background:#fff0f0;color:#d8202f;border:1px solid #ffd4d7;border-radius:18px;padding:18px;text-align:center}
+.vehicle{height:115px;border-radius:14px;background:linear-gradient(130deg,#f3f6fa,#dce5f0);display:grid;place-items:center;font-size:60px}
+.notice{font-size:12px;color:#7a8497;text-align:center;margin:15px 0}
+</style>
+</head>
+<body>
+<div class="phone">
+<header><button class="round" onclick="show('home')" aria-label="Home">☰</button><div class="brand"><span class="car">🚕</span><span>CITY GO ADDIS</span></div><button class="round" onclick="alert('ማሳወቂያዎች / Notifications')">♧</button></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><span class="pill" style="background:#ffffff25;color:white">ADDIS ABABA</span><h1>በደህና ይጓዙ።<br>በቀላሉ ይድረሱ።</h1><p>Ride smart. Travel safe.</p><div class="bigcar">🚘</div></div>
+<div class="roles"><div class="role" onclick="show('request')"><div class="ico">🧍</div><strong>ተሳፋሪ</strong><small class="muted">ጉዞ ይፈልጉ</small></div><div class="role" onclick="show('driver')"><div class="ico">🚖</div><strong>ሹፌር</strong><small class="muted">ጉዞ ይቀበሉ</small></div></div>
+<h2>ጉዞ ይጀምሩ</h2><div class="card"><div class="route"><i class="dot"></i><div style="flex:1"><b>መነሻ</b><div class="muted">የመነሻ ቦታ ይምረጡ</div></div></div><div class="route"><i class="dot red"></i><div style="flex:1"><b>መድረሻ</b><div class="muted">የመድረሻ ቦታ ይምረጡ</div></div></div><button class="btn" onclick="show('request')">ጉዞ ይጠይቁ</button></div>
+<p class="notice">የዲዛይን ቅድመ እይታ • Design preview</p>
+</section>
+<section id="request" class="screen">
+<h1>ጉዞ ይጠይቁ</h1><p class="muted">መነሻዎንና መድረሻዎን ይምረጡ።</p>
+<div class="card"><div class="field"><label>መነሻ ቦታ</label><select><option>አካባቢ ይምረጡ</option><option>መስቀል አደባባይ</option><option>ቦሌ</option><option>ሜክሲኮ</option><option>ሽሮ ሜዳ</option><option>ፒያሳ</option></select></div><div class="field"><label>መድረሻ</label><select><option>አካባቢ ይምረጡ</option><option>መስቀል አደባባይ</option><option>ቦሌ</option><option>ሜክሲኮ</option><option>ሽሮ ሜዳ</option><option>ፒያሳ</option></select></div><div class="map"><span class="pin">📍 የጉዞ ካርታ</span></div><button class="btn" onclick="alert('ይህ የቅድመ እይታ ነው፤ Firebase ሲገናኝ ጥያቄው ይላካል።')">ሹፌር ፈልግ</button></div>
+</section>
+<section id="driver" class="screen">
+<h1>የሹፌር ገጽ</h1><p class="muted">የጉዞ ጥያቄዎችን ይመልከቱ።</p>
+<div class="card"><span class="pill">አዲስ ጥያቄ</span><h2>ሽሮ ሜዳ → ሜክሲኮ</h2><p class="muted">ተሳፋሪ 1 • አሁን</p><div class="field"><label>የሚያቀርቡት ዋጋ (ETB)</label><input type="number" placeholder="ለምሳሌ 250"></div><button class="btn blue" onclick="alert('የዋጋ ማቅረቢያ በFirebase ግንኙነት ይሰራል።')">ዋጋ አቅርብ</button></div>
+<div class="card"><h2>የመኪናዬ መረጃ</h2><div class="vehicle">🚙</div><div class="field"><label>የመኪና ሞዴል</label><input placeholder="ለምሳሌ Toyota"></div><div class="field"><label>የታርጋ ቁጥር</label><input placeholder="AA-12345"></div><button class="btn light" onclick="show('verify')">ፎቶዎችና ሰነዶች ጨምር</button></div>
+</section>
+<section id="profile" class="screen">
+<h1>የእኔ ፕሮፋይል</h1><div class="card profiletop"><div class="avatar">👤</div><h2>ስምዎ</h2><p class="muted">+251 9XX XXX XXX</p><span class="pill">ተሳፋሪ / Passenger</span></div>
+<div class="card"><div class="rowitem"><span class="symbol">🚕</span>የእኔ ጉዞዎች <span>›</span></div><div class="rowitem"><span class="symbol">⭐</span>ደረጃዎች <span>4.9 ›</span></div><div class="rowitem"><span class="symbol">💳</span>የክፍያ መንገዶች <span>›</span></div><div class="rowitem"><span class="symbol">🪪</span>የግል መረጃ <span>›</span></div><div class="rowitem" onclick="show('verify')"><span class="symbol">📷</span>ፎቶዎችና ማረጋገጫ <span>›</span></div><div class="rowitem" onclick="show('safety')"><span class="symbol">🛡️</span>ደህንነትና ግላዊነት <span>›</span></div></div>
+</section>
+<section id="history" class="screen"><h1>የጉዞ ታሪክ</h1><div class="card"><div class="rowitem"><span class="symbol">🚘</span><div><b>መስቀል አደባባይ → ቦሌ</b><div class="muted">ዛሬ • 10:30</div></div><span>120 ETB</span></div><div class="rowitem"><span class="symbol">🚘</span><div><b>ፒያሳ → ሜክሲኮ</b><div class="muted">ትናንት • 15:10</div></div><span>100 ETB</span></div></div></section>
+<section id="verify" class="screen"><h1>ፎቶዎችና ማረጋገጫ</h1><p class="muted">ሹፌር ለመሆን የሚያስፈልጉ ሰነዶች።</p><div class="card"><div class="field"><label>የፕሮፋይል ፎቶ</label><input type="file" accept="image/*"></div><div class="field"><label>የመንጃ ፈቃድ ፎቶ</label><input type="file" accept="image/*"></div><div class="field"><label>የመኪና ምዝገባ ሰነድ</label><input type="file" accept="image/*"></div><div class="field"><label>የመኪና ውጫዊ ፎቶ</label><input type="file" accept="image/*"></div><div class="field"><label>የመኪና ውስጣዊ ፎቶ</label><input type="file" accept="image/*"></div><button class="btn blue" onclick="alert('ይህ የUI ምሳሌ ነው፤ ሰነዶች እስካሁን አይሰቀሉም።')">ለማረጋገጫ ላክ</button></div><p class="notice">ሰነዶች በእውነተኛው ስሪት ለተፈቀዱ አስተዳዳሪዎች ብቻ ይታያሉ።</p></section>
+<section id="safety" class="screen"><h1>ደህንነት</h1><div class="sos"><div style="font-size:48px">🆘</div><h2>እርዳታ ያስፈልግዎታል?</h2><p class="muted">በአደጋ ጊዜ SOS ይጫኑ።</p><button class="btn" style="background:#e52b3a;color:white" onclick="alert('SOS በዚህ ቅድመ እይታ አይላክም። እውነተኛው ስሪት የአደጋ ግንኙነት ይፈልጋል።')">SOS</button></div><div class="card"><div class="rowitem"><span class="symbol">📍</span>የቀጥታ አካባቢ ማጋራት <span>›</span></div><div class="rowitem"><span class="symbol">📞</span>የአደጋ ጥሪ <span>›</span></div><div class="rowitem"><span class="symbol">💬</span>ድጋፍ ማግኘት <span>›</span></div></div></section>
+</main>
+<nav class="tabs"><button class="tab active" data-id="home" onclick="show('home')"><b>⌂</b>ቤት</button><button class="tab" data-id="history" onclick="show('history')"><b>◷</b>ታሪክ</button><button class="tab" data-id="profile" onclick="show('profile')"><b>♙</b>ፕሮፋይል</button><button class="tab" data-id="safety" onclick="show('safety')"><b>🛡</b>ደህንነት</button></nav>
+</div>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.id===id));window.scrollTo(0,0)}
+</script>
+</body></html>
